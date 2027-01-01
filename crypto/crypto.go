@@ -106,6 +106,7 @@ func generateProviderChannelID(providerIdentity, hermesAddress string, channelTy
 }
 
 // GenerateHermesAddress generate hermes address from given hermes operator address
+// Operator has to be the one with which hermes was registered, even if it was changed later.
 func GenerateHermesAddress(operator string, registry string, hermesImplementation string) (address string, err error) {
 	if !common.IsHexAddress(operator) || !common.IsHexAddress(registry) || !common.IsHexAddress(hermesImplementation) {
 		return "", errors.New("given operator, registry and hermesImplementation params have to be hex addresses")
