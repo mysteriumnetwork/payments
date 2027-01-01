@@ -197,7 +197,7 @@ func TestRegisterIdentity(t *testing.T) {
 	channelHermes, err := channelCaller.Hermes(nil)
 	assert.NoError(t, err)
 	assert.Equal(t, hermesSmartContracts.HermesAddress.Hex(), channelHermes.ContractAddress.Hex())
-	assert.Equal(t, identityAddress.Hex(), channelHermes.Operator.Hex())
+	assert.Equal(t, identityAddress.Hex(), channelHermes.HermesOperator.Hex())
 	assert.Equal(t, "0", channelHermes.Settled.String())
 
 	channelOperator, err := channelCaller.Operator(nil)

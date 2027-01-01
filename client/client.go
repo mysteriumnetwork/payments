@@ -866,7 +866,16 @@ func (bc *Blockchain) GetConsumerChannelsHermes(channelAddress common.Address) (
 	ctx, cancel := context.WithTimeout(context.Background(), bc.bcTimeout)
 	defer cancel()
 
-	return c.Hermes(&bind.CallOpts{Context: ctx})
+	hermes, err := c.Hermes(&bind.CallOpts{Context: ctx})
+	if err != nil {
+		return ConsumersHermes{}, err
+	}
+
+	return ConsumersHermes{
+		Operator:        hermes.HermesOperator,
+		ContractAddress: hermes.ContractAddress,
+		Settled:         hermes.Settled,
+	}, nil
 }
 
 // GetConsumerChannelOperator returns the consumer channel operator/identity
@@ -1008,6 +1017,7 @@ func (bc *Blockchain) GetHermesURL(registryID, hermesID common.Address) (string,
 
 // Hermes represents the hermes in registry.
 type Hermes struct {
+	// Operator with which hermes was registered, use GetHermesOperator to get the current one
 	Operator common.Address
 	ImplVer  *big.Int
 	Stake    *big.Int

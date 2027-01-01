@@ -20,7 +20,10 @@ package bindings
  * Tool for binding smart contract abis/bytecode from github repo to go lang
  * List of smart contracts are json files which are looked up in artifacts attached to github release tag
  * Exact contracts which are needed (and their deployment order) can be
- * looked up in migration script here: https://github.com/mysteriumnetwork/payments-smart-contracts/blob/master/migrations/2_deploy_contracts.js
+ * looked up in deployment script here: https://github.com/mysteriumnetwork/payments-smart-contracts/blob/master/scripts/deploySystem.js
+ *
+ * Already deployed registry can't be changed, so its bindings have to stay on release v2.3
  */
 
-//go:generate go run bindings/abi/abigen.go --githubrepo=mysteriumnetwork/payments-smart-contracts -githubrelease=v2.3 --contracts=MystToken.json,ChannelImplementation.json,Registry.json,HermesImplementation.json --out=bindings --pkg=bindings
+//go:generate go run bindings/abi/abigen.go --githubrepo=mysteriumnetwork/payments-smart-contracts -githubrelease=v2.3 --contracts=MystToken.json,Registry.json --out=bindings --pkg=bindings
+//go:generate go run bindings/abi/abigen.go --githubrepo=mysteriumnetwork/payments-smart-contracts -githubrelease=v2.5 --contracts=ChannelImplementation.json,HermesImplementation.json --out=bindings --pkg=bindings
